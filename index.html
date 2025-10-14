@@ -38,6 +38,14 @@
         color-scheme: light;
       }
 
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body, main {
+        -webkit-overflow-scrolling: touch;
+      }
+
       * {
         box-sizing: border-box;
       }
@@ -45,13 +53,17 @@
       body {
         margin: 0;
         min-height: 100vh;
-        font-family: "Georgia", "Times New Roman", serif;
+        font-family: "Times New Roman", serif;
         background: #f5f6f8;
         color: #1a1f2b;
         display: flex;
         justify-content: flex-start;
         align-items: flex-start;
         padding: 3rem;
+      }
+      /* Use Georgia for headings */
+      h1, h2, h3, h4, h5, h6, .h1, .headline {
+        font-family: "Georgia", "Times New Roman", serif;
       }
 
       main {
@@ -97,7 +109,7 @@
       p {
         margin: 0;
         max-width: 525px;
-        font-size: 1.05rem;
+        font-size: 1.1rem;
         line-height: 1.7;
         text-align: left;
       }
@@ -115,7 +127,7 @@
         </p>
         <p>
             We don't focus on predicting the future; we prepare portfolios for diverse outcomes, 
-            engineering strategies that thrive under various scenarios.
+            designing strategies that outperform across different macroeconomic regimes.
         </p>
         <p>
             We partner with qualifying investment management institutions interested in executing and commercializing our investment strategies.
