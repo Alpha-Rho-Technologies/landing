@@ -181,7 +181,7 @@ ${jsonForHtml(ld)}
       color: var(--heading);
       font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       -webkit-font-smoothing: antialiased;
-      padding: clamp(48px, 9vh, 104px) clamp(24px, 6vw, 80px) 64px;
+      padding: clamp(24px, 4vh, 48px) clamp(24px, 6vw, 80px) 64px;
       transition: background-color 0.4s ease, color 0.4s ease;
     }
 
