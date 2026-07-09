@@ -119,15 +119,15 @@ ${jsonForHtml(ld)}
   </script>
 
   <!-- Start the important downloads immediately, in parallel with parsing. -->
-  <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/Long_logo_black.webp" as="image">
+  <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/Long_logo_black.webp" as="image">
 
   <!-- Favicons -->
-  <link rel="icon" href="/assets/favicon/favicon.ico" sizes="any">
-  <link rel="icon" href="/assets/favicon/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="/assets/favicon/favicon-48x48.png" type="image/png" sizes="48x48">
-  <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png">
-  <link rel="manifest" href="/assets/favicon/site.webmanifest">
+  <link rel="icon" href="assets/favicon/favicon.ico" sizes="any">
+  <link rel="icon" href="assets/favicon/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon/favicon-48x48.png" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="assets/favicon/site.webmanifest">
 
   <style>
     /* Self-hosted Geist (latin, variable) — no third-party font request. */
@@ -136,14 +136,14 @@ ${jsonForHtml(ld)}
       font-style: normal;
       font-weight: 400 700;
       font-display: swap;
-      src: url('/assets/fonts/geist-latin.woff2') format('woff2');
+      src: url('assets/fonts/geist-latin.woff2') format('woff2');
     }
     @font-face {
       font-family: 'Geist Mono';
       font-style: normal;
       font-weight: 400 500;
       font-display: swap;
-      src: url('/assets/fonts/geist-mono-latin.woff2') format('woff2');
+      src: url('assets/fonts/geist-mono-latin.woff2') format('woff2');
     }
 
     * { box-sizing: border-box; }
@@ -265,7 +265,7 @@ ${jsonForHtml(ld)}
 <body>
   <div id="page">
     <main>
-      <img class="logo" src="/assets/Long_logo_black.webp" alt="${esc(S.siteName || 'Alpha Rho Technologies')}" width="953" height="221" fetchpriority="high" decoding="async">
+      <img class="logo" src="assets/Long_logo_black.webp" alt="${esc(S.siteName || 'Alpha Rho Technologies')}" width="953" height="221" fetchpriority="high" decoding="async">
       <h1>${esc(C.headline)}</h1>
       <div id="paragraphs">
 ${paragraphs}
