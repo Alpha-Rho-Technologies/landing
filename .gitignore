@@ -1,0 +1,6 @@
+node_modules/
+_site/
+.DS_Store
+
+# Original generated bundle — kept locally as a backup, not published.
+index.bundle.backup.html
