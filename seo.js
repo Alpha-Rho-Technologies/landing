@@ -17,7 +17,8 @@ window.SITE_SEO = {
   description: "Alpha Rho Technologies develops next-generation, data-driven investment strategies, harnessing state-of-the-art technology to deliver consistent, risk-adjusted outperformance across macroeconomic regimes.",
   canonicalUrl: "https://alpharhotech.com/",
   language: "en",                                 // <html lang="…">
-  themeColor: "#fafafa",                          // mobile browser UI color
+  themeColor: "#fafafa",                          // mobile browser UI color (light mode)
+  themeColorDark: "#0a0a0a",                      // mobile browser UI color (dark mode)
   robots: "index, follow, max-image-preview:large",
 
   /* ---- Share card (the preview when the link is posted anywhere) ---- */

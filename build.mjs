@@ -43,6 +43,17 @@ const links = C.links || {};
 const accent = C.accentColor || '#03324f';
 const accentLight = lighten(accent, 0.62);
 
+// Dark-mode custom properties, shared by the device-preference rule and the manual override.
+const darkVars = [
+  '      --bg: #0a0a0a;',
+  '      --heading: #fafafa;',
+  '      --body: #d4d4d4;',
+  '      --muted: #8f8f8f;',
+  '      --line: #2a2a2a;',
+  '      --link: var(--accent-light);',
+  '      --logo-filter: invert(1);',
+].join('\n');
+
 const paragraphs = (C.paragraphs || [])
   .map((t) => `      <p class="body-text">${esc(t)}</p>`)
   .join('\n');
@@ -80,7 +91,7 @@ const html = `<!DOCTYPE html>
   GENERATED FILE — do not edit by hand.
   Edit content.js (text) or seo.js (SEO), then run:  npm run build
 -->
-<html lang="${esc(lang)}" data-theme="light">
+<html lang="${esc(lang)}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -90,7 +101,8 @@ const html = `<!DOCTYPE html>
   <meta name="description" content="${esc(S.description)}">
   <link rel="canonical" href="${esc(S.canonicalUrl)}">
   <meta name="robots" content="${esc(S.robots || 'index, follow')}">
-  <meta name="theme-color" content="${esc(S.themeColor || '#fafafa')}">
+  <meta name="theme-color" content="${esc(S.themeColor || '#fafafa')}" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="${esc(S.themeColorDark || '#0a0a0a')}" media="(prefers-color-scheme: dark)">
 
   <!-- Open Graph (Facebook, LinkedIn, Slack, WhatsApp, Discord, iMessage, Pinterest…) -->
   <meta property="og:type" content="website">
@@ -151,7 +163,7 @@ ${jsonForHtml(ld)}
     ::selection { background: ${accent}; color: #fafafa; }
     a { text-decoration: underline; text-underline-offset: 2px; }
 
-    /* Light theme (default) */
+    /* Light theme — the default, and what shows when the device is set to light. */
     :root {
       --bg: #fafafa;
       --heading: #0a0a0a;
@@ -163,15 +175,15 @@ ${jsonForHtml(ld)}
       --link: var(--accent);
       --logo-filter: none;
     }
-    /* Dark theme (toggled by clicking the background) */
+    /* Follow the visitor's device setting automatically (unless they force light). */
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+${darkVars}
+      }
+    }
+    /* Manual override: clicking the background forces dark; clicking again forces light. */
     :root[data-theme="dark"] {
-      --bg: #0a0a0a;
-      --heading: #fafafa;
-      --body: #d4d4d4;
-      --muted: #8f8f8f;
-      --line: #2a2a2a;
-      --link: var(--accent-light);
-      --logo-filter: invert(1);
+${darkVars}
     }
 
     #page {
@@ -280,15 +292,19 @@ ${paragraphs}
     </main>
   </div>
 
-  <!-- Only behavior lives in JS now: click the background to toggle dark / light. -->
+  <!-- Theme defaults to the device setting (handled in CSS). This only powers the
+       manual override: click the background to flip, click again to flip back. -->
   <script>
     (function () {
       var root = document.documentElement;
+      var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
       document.getElementById('page').addEventListener('click', function (e) {
         if (e.target.closest && e.target.closest('a')) return;      // ignore link clicks
         var sel = window.getSelection && window.getSelection();
         if (sel && String(sel).length > 0) return;                  // ignore text selection
-        root.setAttribute('data-theme', root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+        var forced = root.getAttribute('data-theme');               // 'dark' | 'light' | null
+        var isDark = forced ? forced === 'dark' : !!(mq && mq.matches);
+        root.setAttribute('data-theme', isDark ? 'light' : 'dark'); // flip what's shown now
       });
     })();
   </script>
