@@ -34,8 +34,9 @@ window.FUND_PAGE = {
     trackRecordUrl: "https://markets.ft.com/data/funds/tearsheet/summary?s=ES0131445159:EUR",
   },
 
+  // {isin} is filled in from the field below.
   disclaimer: {
-    text: "Open-ended UCITS fund",
+    text: "Open-ended UCITS fund (ISIN: {isin}), currently open to new investors. Contact us if interested.",
     isin: "ES0131445159",
   },
 
