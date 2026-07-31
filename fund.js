@@ -26,12 +26,12 @@ window.FUND_PAGE = {
 
   // Rendered below the numbered steps.
   closing: [
-    "Our research doesn’t focus on predicting the future, but on preparing portfolios for diverse outcomes, outperforming across macroeconomic regimes.",
+    "Our research doesn’t focus on predicting the future, but on preparing the portfolio for diverse outcomes, outperforming across macroeconomic regimes.",
   ],
 
   // The link row reads: Track Record, Research, Contact. The logo links home.
   links: {
-    trackRecordUrl: "https://global.morningstar.com/es/inversiones/fondos/0P0001UZEY/cotizacion",
+    trackRecordUrl: "https://markets.ft.com/data/funds/tearsheet/summary?s=ES0131445159:EUR",
   },
 
   disclaimer: {
