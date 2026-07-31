@@ -1,7 +1,5 @@
 name: Deploy site to GitHub Pages
 
-# Runs on every push to main (and can be triggered manually).
-# It rebuilds index.html from content.js + seo.js, then publishes to Pages.
 on:
   push:
     branches: [main]
@@ -12,7 +10,7 @@ permissions:
   pages: write
   id-token: write
 
-# Let a newer deploy supersede an in-progress one, but don't cancel a run mid-publish.
+# Supersede an older queued deploy, but never cancel one mid-publish.
 concurrency:
   group: pages
   cancel-in-progress: false
@@ -29,17 +27,16 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Build index.html from content.js + seo.js
+      - name: Build
         run: npm run build
 
-      - name: Stage the files to publish
+      - name: Stage
         run: |
           mkdir _site
           cp index.html _site/
+          cp -r fund _site/
           cp -r assets _site/
-          for f in robots.txt sitemap.xml CNAME; do
-            [ -f "$f" ] && cp "$f" _site/
-          done
+          cp robots.txt sitemap.xml CNAME _site/
 
       - name: Configure Pages
         uses: actions/configure-pages@v5

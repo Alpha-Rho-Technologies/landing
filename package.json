@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Alpha Rho Technologies landing page. Edit content.js / seo.js, then: npm run build",
+  "description": "Alpha Rho Technologies website",
   "scripts": {
     "build": "node build.mjs",
     "preview": "python3 -m http.server 8000"

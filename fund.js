@@ -1,0 +1,49 @@
+/*
+ * Fund page copy, served at /fund/. Run `npm run build` after editing.
+ *
+ * Colours, fonts, share image and the Research and Contact links come from
+ * content.js and seo.js.
+ */
+
+window.FUND_PAGE = {
+
+  path: "fund/",
+
+  headline: "GBVIII Global Dynamic Allocation",
+
+  // Rendered above the numbered steps.
+  paragraphs: [
+    "The investment process is simple:",
+  ],
+
+  // Numbering is applied by CSS, so steps can be reordered freely.
+  // Unlike paragraphs and closing, steps do not render [label](url) links.
+  steps: [
+    "Identify and quantify the macro regime the market is pricing.",
+    "Assess the probabilities of regime transition.",
+    "Identify what assets outperform on a risk-adjusted basis under the defined scenario.",
+  ],
+
+  // Rendered below the numbered steps.
+  closing: [
+    "Our research doesn’t focus on predicting the future, but on preparing portfolios for diverse outcomes, outperforming across macroeconomic regimes.",
+  ],
+
+  // The link row reads: Track Record, Research, Contact. The logo links home.
+  links: {
+    trackRecordUrl: "https://global.morningstar.com/es/inversiones/fondos/0P0001UZEY/cotizacion",
+  },
+
+  disclaimer: {
+    text: "Open-ended UCITS fund",
+    isin: "ES0131445159",
+  },
+
+  seo: {
+    title:            "GBVIII Global Dynamic Allocation — Alpha Rho Technologies",
+    description:      "GBVIII Global Dynamic Allocation (ISIN ES0131445159) — the open-ended UCITS fund implementing Alpha Rho Technologies' macro research.",
+    shareTitle:       "GBVIII Global Dynamic Allocation",
+    shareDescription: "The investment process behind the fund: quantify the macro regime, assess transition probabilities, identify what outperforms.",
+  },
+
+};
