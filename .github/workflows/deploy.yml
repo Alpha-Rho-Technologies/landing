@@ -36,7 +36,7 @@ jobs:
           cp index.html _site/
           cp -r fund _site/
           cp -r assets _site/
-          cp robots.txt sitemap.xml CNAME _site/
+          cp robots.txt sitemap.xml CNAME favicon.ico _site/
 
       - name: Configure Pages
         uses: actions/configure-pages@v5

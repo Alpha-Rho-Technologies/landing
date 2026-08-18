@@ -358,7 +358,7 @@ function renderPage({ prefix, seo, headline, paragraphs, steps, closing, nav, di
   <meta property="og:image:height" content="${esc(seo.shareImageHeight || 630)}">
   <meta property="og:image:alt" content="${esc(seo.shareImageAlt || seo.siteName)}">
 
-  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:card" content="${(seo.shareImageWidth || 1200) >= 300 ? 'summary_large_image' : 'summary'}">
   <meta name="twitter:title" content="${esc(shareTitle)}">
   <meta name="twitter:description" content="${esc(shareDesc)}">
   <meta name="twitter:image" content="${esc(seo.shareImage)}">

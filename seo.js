@@ -18,10 +18,12 @@ window.SITE_SEO = {
   siteName: "Alpha Rho Technologies",
   shareTitle: "Alpha Rho Technologies — Next-Gen Macro Research",
   shareDescription: "Harnessing the analytical and learning power of state-of-the-art technology to deliver actionable global macro insights.",
-  shareImage: "https://alpharhotech.com/assets/og-image.png",
+  // Square and under 300px so WhatsApp renders the compact preview
+  // (thumbnail left, title and description right) instead of the hero card.
+  shareImage: "https://alpharhotech.com/assets/og-square.png",
   shareImageAlt: "Alpha Rho Technologies",
-  shareImageWidth: 1200,
-  shareImageHeight: 630,
+  shareImageWidth: 256,
+  shareImageHeight: 256,
 
   // Used in the Organization structured data. Email and LinkedIn come from content.js.
   legalName: "Alpha Rho Technologies LLC",
