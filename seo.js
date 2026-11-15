@@ -11,8 +11,8 @@ window.SITE_SEO = {
   description: "Alpha Rho Technologies is a research and development company harnessing state-of-the-art technology to deliver actionable global macro insights.",
   canonicalUrl: "https://alpharhotech.com/",
   language: "en",
-  themeColor: "#fafafa",
-  themeColorDark: "#0a0a0a",
+  themeColor: "#efefef",
+  themeColorDark: "#101010",
   robots: "index, follow, max-image-preview:large",
 
   siteName: "Alpha Rho Technologies",

@@ -48,7 +48,7 @@ const accentLight = lighten(accent, 0.62);
 
 // Shared by the prefers-color-scheme rule and the manual override.
 const darkVars = [
-  '      --bg: #0a0a0a;',
+  '      --bg: #101010;',
   '      --heading: #fafafa;',
   '      --body: #d4d4d4;',
   '      --muted: #8f8f8f;',
@@ -123,7 +123,7 @@ const stylesFor = (prefix) => `    /* Self-hosted Geist, latin subset. No third-
     a { text-decoration: underline; text-underline-offset: 2px; }
 
     :root {
-      --bg: #fafafa;
+      --bg: #efefef;
       --heading: #0a0a0a;
       --body: #171717;
       --muted: #737373;
@@ -277,7 +277,7 @@ const themeScriptFor = (seo) => `  <script>
     (function () {
       var root = document.documentElement;
       var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-      var colors = { light: '${seo.themeColor || '#fafafa'}', dark: '${seo.themeColorDark || '#0a0a0a'}' };
+      var colors = { light: '${seo.themeColor || '#efefef'}', dark: '${seo.themeColorDark || '#101010'}' };
 
       function resolved() {
         return root.getAttribute('data-theme') || (mq && mq.matches ? 'dark' : 'light');
@@ -342,8 +342,8 @@ function renderPage({ prefix, seo, headline, paragraphs, steps, closing, nav, di
   <meta name="description" content="${esc(seo.description)}">
   <link rel="canonical" href="${esc(seo.canonicalUrl)}">
   <meta name="robots" content="${esc(seo.robots || 'index, follow')}">
-  <meta name="theme-color" content="${esc(seo.themeColor || '#fafafa')}" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="${esc(seo.themeColorDark || '#0a0a0a')}" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="${esc(seo.themeColor || '#efefef')}" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="${esc(seo.themeColorDark || '#101010')}" media="(prefers-color-scheme: dark)">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="${esc(seo.siteName)}">

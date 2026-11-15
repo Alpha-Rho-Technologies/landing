@@ -9,8 +9,8 @@
   <meta name="description" content="Alpha Rho Technologies is a research and development company harnessing state-of-the-art technology to deliver actionable global macro insights.">
   <link rel="canonical" href="https://alpharhotech.com/">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#efefef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101010" media="(prefers-color-scheme: dark)">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Alpha Rho Technologies">
@@ -80,7 +80,7 @@
     a { text-decoration: underline; text-underline-offset: 2px; }
 
     :root {
-      --bg: #fafafa;
+      --bg: #efefef;
       --heading: #0a0a0a;
       --body: #171717;
       --muted: #737373;
@@ -92,7 +92,7 @@
     }
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
-      --bg: #0a0a0a;
+      --bg: #101010;
       --heading: #fafafa;
       --body: #d4d4d4;
       --muted: #8f8f8f;
@@ -102,7 +102,7 @@
       }
     }
     :root[data-theme="dark"] {
-      --bg: #0a0a0a;
+      --bg: #101010;
       --heading: #fafafa;
       --body: #d4d4d4;
       --muted: #8f8f8f;
@@ -261,7 +261,7 @@
     (function () {
       var root = document.documentElement;
       var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-      var colors = { light: '#fafafa', dark: '#0a0a0a' };
+      var colors = { light: '#efefef', dark: '#101010' };
 
       function resolved() {
         return root.getAttribute('data-theme') || (mq && mq.matches ? 'dark' : 'light');
