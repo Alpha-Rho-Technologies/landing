@@ -71,8 +71,9 @@ const renderParagraphs = (list = []) =>
   list.map((t) => `      <p class="body-text">${renderInline(t)}</p>`).join('\n');
 
 // Numerals come from a CSS counter, so the source text carries no numbering.
-const renderSteps = (list = []) => list.length
-  ? '\n      <ol class="steps">\n'
+const renderSteps = (list = [], heading) => list.length
+  ? (heading ? `\n      <p class="body-text"><strong>${esc(heading)}</strong></p>` : '')
+    + '\n      <ol class="steps">\n'
     + list.map((t) => `        <li>${esc(t)}</li>`).join('\n')
     + '\n      </ol>'
   : '';
@@ -313,7 +314,7 @@ const themeScriptFor = (seo) => `  <script>
 
 // --- page shell ------------------------------------------------------------
 
-function renderPage({ prefix, seo, headline, paragraphs, steps, closing, nav, disclaimer, ld, logoHref }) {
+function renderPage({ prefix, seo, headline, paragraphs, processHeading, steps, closing, nav, disclaimer, ld, logoHref }) {
   const shareTitle = seo.shareTitle ?? seo.title;
   const shareDesc = seo.shareDescription ?? seo.description;
   const lang = seo.language || 'en';
@@ -390,7 +391,7 @@ ${logoBlock}
       <h1>${esc(headline)}</h1>
       <div id="paragraphs">
 ${renderParagraphs(paragraphs)}
-      </div>${renderSteps(steps)}${closingHtml}
+      </div>${renderSteps(steps, processHeading)}${closingHtml}
       <nav>
 ${renderNav(nav)}
       </nav>
@@ -475,6 +476,7 @@ const pages = [
       seo: fundSeo,
       headline: F.headline,
       paragraphs: F.paragraphs,
+      processHeading: F.processHeading,
       steps: F.steps,
       closing: F.closing,
       logoHref: '../',

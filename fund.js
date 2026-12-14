@@ -13,8 +13,10 @@ window.FUND_PAGE = {
 
   // Rendered above the numbered steps.
   paragraphs: [
-    "The investment process is simple:",
+    "The fund targets a return of Euribor + 5% with minimal volatility.",
   ],
+
+  processHeading: "Investment process:",
 
   // Numbering is applied by CSS, so steps can be reordered freely.
   // Unlike paragraphs and closing, steps do not render [label](url) links.
