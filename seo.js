@@ -7,11 +7,11 @@
 
 window.SITE_SEO = {
 
-  title: "Alpha Rho Technologies — Next-Gen Macro Research",
+  title: "Next-Gen Macro Research – Alpha Rho Technologies",
   description: "Alpha Rho Technologies is a research and development company harnessing state-of-the-art technology to deliver actionable global macro insights.",
   canonicalUrl: "https://alpharhotech.com/",
   language: "en",
-  themeColor: "#efefef",
+  themeColor: "#fafafa",
   themeColorDark: "#101010",
   robots: "index, follow, max-image-preview:large",
 

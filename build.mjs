@@ -102,7 +102,7 @@ function renderDisclaimer(d) {
 
 // `prefix` is '' at the root and '../' one directory deep, keeping asset paths
 // relative so the site serves from any base path.
-const stylesFor = (prefix) => `    /* Self-hosted Geist, latin subset. No third-party font request. */
+const stylesFor = (prefix, lightBackground) => `    /* Self-hosted Geist, latin subset. No third-party font request. */
     @font-face {
       font-family: 'Geist';
       font-style: normal;
@@ -124,7 +124,7 @@ const stylesFor = (prefix) => `    /* Self-hosted Geist, latin subset. No third-
     a { text-decoration: underline; text-underline-offset: 2px; }
 
     :root {
-      --bg: #efefef;
+      --bg: ${lightBackground};
       --heading: #0a0a0a;
       --body: #171717;
       --muted: #737373;
@@ -274,11 +274,11 @@ const themeInit = `  <script>
 
 // The default theme comes from prefers-color-scheme in CSS. This handles the
 // manual override only: click the background to flip it, and it persists.
-const themeScriptFor = (seo) => `  <script>
+const themeScriptFor = (seo, lightBackground) => `  <script>
     (function () {
       var root = document.documentElement;
       var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-      var colors = { light: '${seo.themeColor || '#efefef'}', dark: '${seo.themeColorDark || '#101010'}' };
+      var colors = { light: '${lightBackground}', dark: '${seo.themeColorDark || '#101010'}' };
 
       function resolved() {
         return root.getAttribute('data-theme') || (mq && mq.matches ? 'dark' : 'light');
@@ -315,6 +315,7 @@ const themeScriptFor = (seo) => `  <script>
 // --- page shell ------------------------------------------------------------
 
 function renderPage({ prefix, seo, headline, paragraphs, processHeading, steps, closing, nav, disclaimer, ld, logoHref }) {
+  const lightBackground = seo.themeColor || '#fafafa';
   const shareTitle = seo.shareTitle ?? seo.title;
   const shareDesc = seo.shareDescription ?? seo.description;
   const lang = seo.language || 'en';
@@ -343,7 +344,7 @@ function renderPage({ prefix, seo, headline, paragraphs, processHeading, steps, 
   <meta name="description" content="${esc(seo.description)}">
   <link rel="canonical" href="${esc(seo.canonicalUrl)}">
   <meta name="robots" content="${esc(seo.robots || 'index, follow')}">
-  <meta name="theme-color" content="${esc(seo.themeColor || '#efefef')}" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="${esc(lightBackground)}" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="${esc(seo.themeColorDark || '#101010')}" media="(prefers-color-scheme: dark)">
 
   <meta property="og:type" content="website">
@@ -373,13 +374,12 @@ ${jsonForHtml(ld)}
   <link rel="preload" href="${prefix}assets/Long_logo_black.webp" as="image">
 
   <link rel="icon" href="${prefix}assets/favicon/favicon.ico" sizes="any">
-  <link rel="icon" href="${prefix}assets/favicon/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="${prefix}assets/favicon/favicon-48x48.png" type="image/png" sizes="48x48">
+  <link rel="icon" href="${prefix}assets/favicon/favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="${prefix}assets/favicon/apple-touch-icon.png">
   <link rel="manifest" href="${prefix}assets/favicon/site.webmanifest">
 
   <style>
-${stylesFor(prefix)}
+${stylesFor(prefix, lightBackground)}
   </style>
 
 ${themeInit}
@@ -398,7 +398,7 @@ ${renderNav(nav)}
 ${footer}    </main>
   </div>
 
-${themeScriptFor(seo)}
+${themeScriptFor(seo, lightBackground)}
 </body>
 </html>
 `;

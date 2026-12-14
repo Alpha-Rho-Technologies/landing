@@ -43,7 +43,7 @@ window.FUND_PAGE = {
   },
 
   seo: {
-    title:            "GBVIII Global Dynamic Allocation — Alpha Rho Technologies",
+    title:            "GBVIII Global Dynamic Allocation – Alpha Rho Technologies",
     description:      "GBVIII Global Dynamic Allocation (ISIN ES0131445159) — the open-ended UCITS fund implementing Alpha Rho Technologies' macro research.",
     shareTitle:       "GBVIII Global Dynamic Allocation",
     shareDescription: "The investment process behind the fund: quantify the macro regime, assess transition probabilities, identify what outperforms.",
