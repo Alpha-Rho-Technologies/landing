@@ -460,6 +460,7 @@ const pages = [
       logoHref: null,
       nav: [
         { label: 'Contact', href: contactHref },
+        { label: 'Fund', href: fundPath },
         { label: 'Research', href: researchHref },
         { label: 'LinkedIn', href: links.linkedinUrl || '#', external: true },
       ],
